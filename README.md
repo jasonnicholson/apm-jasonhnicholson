@@ -37,16 +37,32 @@ source and reinstall.
 
 ## Everyday tasks
 
+**Always pass `-g`.** Without it, apm treats `~/.apm` as a *project*. It
+deploys stray copies into `~/.apm/.claude`, `.agents` and `.github`, and fails on
+the native plugin. `apm-guard.sh` makes apm refuse instead. Source it from
+`~/.bashrc`:
+
+```bash
+[ -f ~/.apm/apm-guard.sh ] && . ~/.apm/apm-guard.sh
+```
+
 | Task | Command (run in `~/.apm`) |
 |---|---|
 | Apply changes after editing `apm.yml` or `packages/mine/` | `apm install -g` |
 | See what's deployed and from where | `apm list -g` (add `-t copilot` for Copilot) |
-| Check for newer upstream commits | `apm outdated` |
-| Update a dependency | Change its `#<commit>` in `apm.yml`, then `apm install -g` |
+| Check for newer upstream commits | `apm outdated -g` |
+| Move pins to the newest upstream release | `apm update -g` (shows the plan, asks first) |
+| Pin a dependency to a specific commit | Change its `#<commit>` in `apm.yml`, then `apm install -g` |
 | Add a skill from GitHub | Add `owner/repo/path/to/skill#<commit>` under `dependencies.apm` |
 | Update MathWorks toolkits | Bump `MW_INSTALLER_VERSION` / `MW_TOOLKIT_PINS` in `bootstrap.sh`, rerun it |
 
 Commit `apm.yml` and `apm.lock.yaml` together.
+
+**If you ran apm without `-g` here:** delete the untracked `.agents/`,
+`.claude/` and `.github/` folders inside `~/.apm` (`git status` shows them),
+then rerun with `-g`. If apm then says "no trustworthy local deployment
+baseline" for skills in `~/.agents/skills/`, move those skill folders aside and
+rerun. They're regenerated from the pinned package.
 
 ## My own content: `packages/mine/.apm/`
 
