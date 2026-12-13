@@ -69,11 +69,26 @@ Global instructions (the old `~/.claude/CLAUDE.md`) are in
 - **Only Markdown in `agents/`.** apm skips any other file there with a warning,
   so don't add `.gitkeep` placeholders.
 - **`commands/` is ignored.** Use `prompts/` for slash commands.
-- **Plugin repos are listed per skill.** A repo with `.claude-plugin/` (such as
-  `mattpocock/skills`) installs at user scope as a native Claude plugin. apm
-  then registers it in `~/.claude/settings.json` with an absolute,
-  machine-specific path. Native plugins also don't load in git worktrees or
-  `claude -p`. Listing each skill path deploys plain skills instead. When
-  upstream adds a skill, add its line here.
+- **`mattpocock/skills` is a native Claude plugin.** Any repo with
+  `.claude-plugin/` installs that way at user scope. That keeps its
+  `mattpocock-skills:` prefix, so its `code-review` doesn't hide Claude Code's
+  built-in `/code-review`. Copilot gets the same skills as plain skills in
+  `~/.agents/skills/`. Costs:
+  - apm registers the plugin in `~/.claude/settings.json` as a `directory`
+    marketplace with an absolute path (`~/.agents/plugins`). It names that
+    marketplace `apm-u-<hash of the path>` and records both in `apm.lock.yaml`.
+    apm offers no way to avoid this at user scope.
+  - On a machine with a different home path, `apm install -g --frozen` refuses.
+    `bootstrap.sh` detects that, sets the lockfile aside and resolves from
+    `apm.yml`, which pins every commit. The lockfile on that machine then
+    differs in two lines (marketplace name and path).
+  - Native plugins don't load in git worktrees or `claude -p`.
+  - The alternative is listing each skill path
+    (`mattpocock/skills/skills/engineering/tdd#<commit>`). That deploys plain
+    skills with no absolute path, but drops the prefix.
+- **Plugin fingerprint errors.** If switching between those two forms gives
+  "does not match its locked fingerprint", restore the `apm.lock.yaml` from when
+  the plugin was last installed (`git checkout <commit> -- apm.lock.yaml`), then
+  run `apm install -g` again.
 - **Don't add the MATLAB MCP server here.** The MathWorks installer writes it,
   and two owners would fight over it.

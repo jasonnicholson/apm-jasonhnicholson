@@ -31,8 +31,22 @@ apm --version
 
 # 2. Everything apm owns: skills, plugins, instructions, agents, prompts, hooks.
 #    --frozen: deploy exactly what apm.lock.yaml pins.
-step "apm install -g --frozen"
-(cd "$HOME/.apm" && apm install -g --frozen)
+#    Native Claude plugins (mattpocock/skills) are declared under a marketplace
+#    whose name and absolute path depend on $HOME, and the lockfile records them.
+#    On a machine with a different home path --frozen refuses, so set the lockfile
+#    aside and resolve from apm.yml instead (every dependency there is pinned to a
+#    commit, so the result is the same; the lockfile then differs only in that path).
+cd "$HOME/.apm"
+locked_plugins="$(sed -n 's/^ *path: \(.*\/\.agents\/plugins\)$/\1/p' apm.lock.yaml | head -n1)"
+if [[ -z "$locked_plugins" || "$locked_plugins" == "$HOME/.agents/plugins" ]]; then
+  step "apm install -g --frozen"
+  apm install -g --frozen
+else
+  step "apm install -g (lockfile was made under $locked_plugins; resolving from apm.yml)"
+  mv apm.lock.yaml apm.lock.yaml.other-home
+  apm install -g
+  rm -f apm.lock.yaml.other-home
+fi
 
 # 3. MATLAB/Simulink skills + `matlab` MCP server, owned by the MathWorks installer.
 #    Needs MATLAB installed first.
