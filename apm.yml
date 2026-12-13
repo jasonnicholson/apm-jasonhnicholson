@@ -12,7 +12,36 @@ dependencies:
     # relative paths are rejected at user scope, and files in ~/.apm/.apm/
     # are not deployed at user scope.
     - ~/.apm/packages/mine
-    - mattpocock/skills#b2fb44151ea2afdfc7a15b5928eff495285e2dc4
+    # mattpocock/skills v1.3.2, listed per skill (the plugin's own list) so apm
+    # deploys plain skills. As a whole repo it becomes a native Claude plugin,
+    # which apm registers with an absolute path in ~/.claude/settings.json.
+    - mattpocock/skills/skills/engineering/ask-matt#b2fb44151ea2afdfc7a15b5928eff495285e2dc4
+    - mattpocock/skills/skills/engineering/diagnosing-bugs#b2fb44151ea2afdfc7a15b5928eff495285e2dc4
+    - mattpocock/skills/skills/engineering/grill-with-docs#b2fb44151ea2afdfc7a15b5928eff495285e2dc4
+    - mattpocock/skills/skills/engineering/triage#b2fb44151ea2afdfc7a15b5928eff495285e2dc4
+    - mattpocock/skills/skills/engineering/improve-codebase-architecture#b2fb44151ea2afdfc7a15b5928eff495285e2dc4
+    - mattpocock/skills/skills/engineering/setup-matt-pocock-skills#b2fb44151ea2afdfc7a15b5928eff495285e2dc4
+    - mattpocock/skills/skills/engineering/tdd#b2fb44151ea2afdfc7a15b5928eff495285e2dc4
+    - mattpocock/skills/skills/engineering/to-spec#b2fb44151ea2afdfc7a15b5928eff495285e2dc4
+    - mattpocock/skills/skills/engineering/to-tickets#b2fb44151ea2afdfc7a15b5928eff495285e2dc4
+    - mattpocock/skills/skills/engineering/wayfinder#b2fb44151ea2afdfc7a15b5928eff495285e2dc4
+    - mattpocock/skills/skills/engineering/implement#b2fb44151ea2afdfc7a15b5928eff495285e2dc4
+    - mattpocock/skills/skills/engineering/implement-spec#b2fb44151ea2afdfc7a15b5928eff495285e2dc4
+    - mattpocock/skills/skills/engineering/prototype#b2fb44151ea2afdfc7a15b5928eff495285e2dc4
+    - mattpocock/skills/skills/engineering/research#b2fb44151ea2afdfc7a15b5928eff495285e2dc4
+    - mattpocock/skills/skills/engineering/domain-modeling#b2fb44151ea2afdfc7a15b5928eff495285e2dc4
+    - mattpocock/skills/skills/engineering/codebase-design#b2fb44151ea2afdfc7a15b5928eff495285e2dc4
+    - mattpocock/skills/skills/engineering/code-review#b2fb44151ea2afdfc7a15b5928eff495285e2dc4
+    - mattpocock/skills/skills/engineering/pr#b2fb44151ea2afdfc7a15b5928eff495285e2dc4
+    - mattpocock/skills/skills/engineering/retro#b2fb44151ea2afdfc7a15b5928eff495285e2dc4
+    - mattpocock/skills/skills/engineering/wizard#b2fb44151ea2afdfc7a15b5928eff495285e2dc4
+    - mattpocock/skills/skills/productivity/grill-me#b2fb44151ea2afdfc7a15b5928eff495285e2dc4
+    - mattpocock/skills/skills/productivity/grilling#b2fb44151ea2afdfc7a15b5928eff495285e2dc4
+    - mattpocock/skills/skills/productivity/handoff#b2fb44151ea2afdfc7a15b5928eff495285e2dc4
+    - mattpocock/skills/skills/productivity/teach#b2fb44151ea2afdfc7a15b5928eff495285e2dc4
+    - mattpocock/skills/skills/productivity/to-questionnaire#b2fb44151ea2afdfc7a15b5928eff495285e2dc4
+    - mattpocock/skills/skills/productivity/wait-what#b2fb44151ea2afdfc7a15b5928eff495285e2dc4
+    - mattpocock/skills/skills/productivity/writing-for-agents#b2fb44151ea2afdfc7a15b5928eff495285e2dc4
     - amgadelgamal/claude-council#819c1d07aace94b4bd0c43ccc316e864ec62962a
     - vercel-labs/skills/skills/find-skills#57217cf86ba38148a57af9e90d14a4c049558330
     - cursor/plugins/harness/pstack/claude-code/skills/unslop#b7b93c36be9bcc36a74db438e0fd385d660bc559
