@@ -17,5 +17,3 @@ applyTo: "**"
 ## Git commits
 - Use Conventional Commits for commit messages: `type(scope): summary`
   (e.g. `feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`).
-- Do not add Claude attribution to commits: no `Co-Authored-By: Claude ...` trailer,
-  and no Claude name or email as author or committer.
