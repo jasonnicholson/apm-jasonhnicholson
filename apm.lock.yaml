@@ -12,11 +12,11 @@ dependencies:
   - .claude/rules/global.md
   - .copilot/instructions/global.instructions.md
   deployed_file_hashes:
-    .claude/rules/global.md: sha256:f3fcd90bd1da02f241ef840f8363f83301066994166111d657b6fab030c41b5b
-    .copilot/instructions/global.instructions.md: sha256:b2f05d7560d50ac56a2296b19f264340e92a7aa4cd00d89de76dc2a323f97670
+    .claude/rules/global.md: sha256:2c3c95a82a23615c0170ae04d18b0c3625ab127d31f5963cc6d5a4a6ea1e8952
+    .copilot/instructions/global.instructions.md: sha256:c35d9bb0cfc9f8b3353ae92cb1be6db6383295a172cad8a50254c68cd5795184
   source: local
   local_path: ~/.apm/packages/mine
-  content_hash: sha256:9d950e494b3f50b3e5ce9d553d82fa0c46b8cf845681d8bf50a350595b26a731
+  content_hash: sha256:ff87db017442b13bf1c139db3eefc9a0367308acfa02e7af172627ac81002fc4
 - repo_url: amgadelgamal/claude-council
   name: claude-council
   host: github.com
@@ -567,7 +567,7 @@ deployments:
   owners:
   - ~/.apm/packages/mine
   active_owner: ~/.apm/packages/mine
-  content_hash: sha256:f3fcd90bd1da02f241ef840f8363f83301066994166111d657b6fab030c41b5b
+  content_hash: sha256:2c3c95a82a23615c0170ae04d18b0c3625ab127d31f5963cc6d5a4a6ea1e8952
 - kind: project-relative
   target: claude
   value: .claude/skills/claude-council
@@ -1989,4 +1989,4 @@ deployments:
   owners:
   - ~/.apm/packages/mine
   active_owner: ~/.apm/packages/mine
-  content_hash: sha256:b2f05d7560d50ac56a2296b19f264340e92a7aa4cd00d89de76dc2a323f97670
+  content_hash: sha256:c35d9bb0cfc9f8b3353ae92cb1be6db6383295a172cad8a50254c68cd5795184
