@@ -1,5 +1,5 @@
 lockfile_version: '4'
-apm_version: 0.40.1
+apm_version: 0.40.2
 manifest_targets:
 - claude
 - copilot
@@ -9,14 +9,48 @@ dependencies:
   version: 1.0.0
   package_type: apm_package
   deployed_files:
+  - .agents/skills/doc-rewrite-eval
+  - .agents/skills/doc-rewrite-eval/SKILL.md
+  - .agents/skills/doc-rewrite-eval/prompts/audit.md
+  - .agents/skills/doc-rewrite-eval/prompts/grader.md
+  - .agents/skills/doc-rewrite-eval/prompts/questions-template.md
+  - .agents/skills/doc-rewrite-eval/prompts/reader.md
+  - .agents/skills/doc-rewrite-eval/scripts/blind.py
+  - .agents/skills/doc-rewrite-eval/scripts/score.py
+  - .agents/skills/doc-rewrite-eval/scripts/words_read.py
   - .claude/rules/global.md
+  - .claude/skills/doc-rewrite-eval
+  - .claude/skills/doc-rewrite-eval/SKILL.md
+  - .claude/skills/doc-rewrite-eval/prompts/audit.md
+  - .claude/skills/doc-rewrite-eval/prompts/grader.md
+  - .claude/skills/doc-rewrite-eval/prompts/questions-template.md
+  - .claude/skills/doc-rewrite-eval/prompts/reader.md
+  - .claude/skills/doc-rewrite-eval/scripts/blind.py
+  - .claude/skills/doc-rewrite-eval/scripts/score.py
+  - .claude/skills/doc-rewrite-eval/scripts/words_read.py
   - .copilot/instructions/global.instructions.md
   deployed_file_hashes:
+    .agents/skills/doc-rewrite-eval/SKILL.md: sha256:2c838bbf8aa731536d13e661fdc76bdd2c45f3483f4d61e43a6a2cf41646bd3b
+    .agents/skills/doc-rewrite-eval/prompts/audit.md: sha256:29f2a52d35557c2dc9a1e31bbc4e9804b0d3f725fb2d671755fe13de62975729
+    .agents/skills/doc-rewrite-eval/prompts/grader.md: sha256:36df3d96c10a324976dea046960b6fb77ca767d411a55fa1e169e28f3be05562
+    .agents/skills/doc-rewrite-eval/prompts/questions-template.md: sha256:0991699332fad2d68907f67281a6c82090557da78a0cf66a74514428393f21fe
+    .agents/skills/doc-rewrite-eval/prompts/reader.md: sha256:619c1253fbdd1516e9c051c65b4b09c5ba95bc78e38b17a551b781c5823eb480
+    .agents/skills/doc-rewrite-eval/scripts/blind.py: sha256:45739d2f011d56c7a5585addb7b3bd8b5e5ac428f8ae4879fa3d85734c726b72
+    .agents/skills/doc-rewrite-eval/scripts/score.py: sha256:dcb18141e0dea0694f2c79e2236138186af44ece1afb17eeef700fd9eab580a8
+    .agents/skills/doc-rewrite-eval/scripts/words_read.py: sha256:a96f6c02b7f9a1a84f3072a5fe930e8cac451651e3ac546f97f64ef125a48ea0
     .claude/rules/global.md: sha256:2c3c95a82a23615c0170ae04d18b0c3625ab127d31f5963cc6d5a4a6ea1e8952
+    .claude/skills/doc-rewrite-eval/SKILL.md: sha256:2c838bbf8aa731536d13e661fdc76bdd2c45f3483f4d61e43a6a2cf41646bd3b
+    .claude/skills/doc-rewrite-eval/prompts/audit.md: sha256:29f2a52d35557c2dc9a1e31bbc4e9804b0d3f725fb2d671755fe13de62975729
+    .claude/skills/doc-rewrite-eval/prompts/grader.md: sha256:36df3d96c10a324976dea046960b6fb77ca767d411a55fa1e169e28f3be05562
+    .claude/skills/doc-rewrite-eval/prompts/questions-template.md: sha256:0991699332fad2d68907f67281a6c82090557da78a0cf66a74514428393f21fe
+    .claude/skills/doc-rewrite-eval/prompts/reader.md: sha256:619c1253fbdd1516e9c051c65b4b09c5ba95bc78e38b17a551b781c5823eb480
+    .claude/skills/doc-rewrite-eval/scripts/blind.py: sha256:45739d2f011d56c7a5585addb7b3bd8b5e5ac428f8ae4879fa3d85734c726b72
+    .claude/skills/doc-rewrite-eval/scripts/score.py: sha256:dcb18141e0dea0694f2c79e2236138186af44ece1afb17eeef700fd9eab580a8
+    .claude/skills/doc-rewrite-eval/scripts/words_read.py: sha256:a96f6c02b7f9a1a84f3072a5fe930e8cac451651e3ac546f97f64ef125a48ea0
     .copilot/instructions/global.instructions.md: sha256:c35d9bb0cfc9f8b3353ae92cb1be6db6383295a172cad8a50254c68cd5795184
   source: local
   local_path: ~/.apm/packages/mine
-  content_hash: sha256:ff87db017442b13bf1c139db3eefc9a0367308acfa02e7af172627ac81002fc4
+  content_hash: sha256:a6f0559a7f45b9fdfc9d86b19080c853c923a828ec605d6ac6c7665a987a1f11
 - repo_url: amgadelgamal/claude-council
   name: claude-council
   host: github.com
@@ -624,6 +658,87 @@ deployments:
   content_hash: sha256:038aa812a557f46a0780f430889f21b336e94b975c26a4060bb1b439a04b89b5
 - kind: project-relative
   target: claude
+  value: .claude/skills/doc-rewrite-eval
+  runtime: null
+  scope: user
+  owners:
+  - ~/.apm/packages/mine
+  active_owner: ~/.apm/packages/mine
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/doc-rewrite-eval/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - ~/.apm/packages/mine
+  active_owner: ~/.apm/packages/mine
+  content_hash: sha256:2c838bbf8aa731536d13e661fdc76bdd2c45f3483f4d61e43a6a2cf41646bd3b
+- kind: project-relative
+  target: claude
+  value: .claude/skills/doc-rewrite-eval/prompts/audit.md
+  runtime: null
+  scope: user
+  owners:
+  - ~/.apm/packages/mine
+  active_owner: ~/.apm/packages/mine
+  content_hash: sha256:29f2a52d35557c2dc9a1e31bbc4e9804b0d3f725fb2d671755fe13de62975729
+- kind: project-relative
+  target: claude
+  value: .claude/skills/doc-rewrite-eval/prompts/grader.md
+  runtime: null
+  scope: user
+  owners:
+  - ~/.apm/packages/mine
+  active_owner: ~/.apm/packages/mine
+  content_hash: sha256:36df3d96c10a324976dea046960b6fb77ca767d411a55fa1e169e28f3be05562
+- kind: project-relative
+  target: claude
+  value: .claude/skills/doc-rewrite-eval/prompts/questions-template.md
+  runtime: null
+  scope: user
+  owners:
+  - ~/.apm/packages/mine
+  active_owner: ~/.apm/packages/mine
+  content_hash: sha256:0991699332fad2d68907f67281a6c82090557da78a0cf66a74514428393f21fe
+- kind: project-relative
+  target: claude
+  value: .claude/skills/doc-rewrite-eval/prompts/reader.md
+  runtime: null
+  scope: user
+  owners:
+  - ~/.apm/packages/mine
+  active_owner: ~/.apm/packages/mine
+  content_hash: sha256:619c1253fbdd1516e9c051c65b4b09c5ba95bc78e38b17a551b781c5823eb480
+- kind: project-relative
+  target: claude
+  value: .claude/skills/doc-rewrite-eval/scripts/blind.py
+  runtime: null
+  scope: user
+  owners:
+  - ~/.apm/packages/mine
+  active_owner: ~/.apm/packages/mine
+  content_hash: sha256:45739d2f011d56c7a5585addb7b3bd8b5e5ac428f8ae4879fa3d85734c726b72
+- kind: project-relative
+  target: claude
+  value: .claude/skills/doc-rewrite-eval/scripts/score.py
+  runtime: null
+  scope: user
+  owners:
+  - ~/.apm/packages/mine
+  active_owner: ~/.apm/packages/mine
+  content_hash: sha256:dcb18141e0dea0694f2c79e2236138186af44ece1afb17eeef700fd9eab580a8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/doc-rewrite-eval/scripts/words_read.py
+  runtime: null
+  scope: user
+  owners:
+  - ~/.apm/packages/mine
+  active_owner: ~/.apm/packages/mine
+  content_hash: sha256:a96f6c02b7f9a1a84f3072a5fe930e8cac451651e3ac546f97f64ef125a48ea0
+- kind: project-relative
+  target: claude
   value: .claude/skills/find-skills
   runtime: null
   scope: user
@@ -910,6 +1025,87 @@ deployments:
   - mattpocock/skills
   active_owner: mattpocock/skills
   content_hash: sha256:35103539fc36873eea36074769ad454f9379d6fc8b2dc0e26ce987fd3bfe5503
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/doc-rewrite-eval
+  runtime: null
+  scope: user
+  owners:
+  - ~/.apm/packages/mine
+  active_owner: ~/.apm/packages/mine
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/doc-rewrite-eval/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - ~/.apm/packages/mine
+  active_owner: ~/.apm/packages/mine
+  content_hash: sha256:2c838bbf8aa731536d13e661fdc76bdd2c45f3483f4d61e43a6a2cf41646bd3b
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/doc-rewrite-eval/prompts/audit.md
+  runtime: null
+  scope: user
+  owners:
+  - ~/.apm/packages/mine
+  active_owner: ~/.apm/packages/mine
+  content_hash: sha256:29f2a52d35557c2dc9a1e31bbc4e9804b0d3f725fb2d671755fe13de62975729
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/doc-rewrite-eval/prompts/grader.md
+  runtime: null
+  scope: user
+  owners:
+  - ~/.apm/packages/mine
+  active_owner: ~/.apm/packages/mine
+  content_hash: sha256:36df3d96c10a324976dea046960b6fb77ca767d411a55fa1e169e28f3be05562
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/doc-rewrite-eval/prompts/questions-template.md
+  runtime: null
+  scope: user
+  owners:
+  - ~/.apm/packages/mine
+  active_owner: ~/.apm/packages/mine
+  content_hash: sha256:0991699332fad2d68907f67281a6c82090557da78a0cf66a74514428393f21fe
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/doc-rewrite-eval/prompts/reader.md
+  runtime: null
+  scope: user
+  owners:
+  - ~/.apm/packages/mine
+  active_owner: ~/.apm/packages/mine
+  content_hash: sha256:619c1253fbdd1516e9c051c65b4b09c5ba95bc78e38b17a551b781c5823eb480
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/doc-rewrite-eval/scripts/blind.py
+  runtime: null
+  scope: user
+  owners:
+  - ~/.apm/packages/mine
+  active_owner: ~/.apm/packages/mine
+  content_hash: sha256:45739d2f011d56c7a5585addb7b3bd8b5e5ac428f8ae4879fa3d85734c726b72
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/doc-rewrite-eval/scripts/score.py
+  runtime: null
+  scope: user
+  owners:
+  - ~/.apm/packages/mine
+  active_owner: ~/.apm/packages/mine
+  content_hash: sha256:dcb18141e0dea0694f2c79e2236138186af44ece1afb17eeef700fd9eab580a8
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/doc-rewrite-eval/scripts/words_read.py
+  runtime: null
+  scope: user
+  owners:
+  - ~/.apm/packages/mine
+  active_owner: ~/.apm/packages/mine
+  content_hash: sha256:a96f6c02b7f9a1a84f3072a5fe930e8cac451651e3ac546f97f64ef125a48ea0
 - kind: project-relative
   target: copilot
   value: .agents/skills/domain-modeling
