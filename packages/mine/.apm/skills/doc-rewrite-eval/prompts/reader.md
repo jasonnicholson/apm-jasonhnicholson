@@ -1,4 +1,4 @@
-You are a {READER}. You are given one documentation page and ten questions. Answer each question using only that page.
+You are a {READER}. You are given one documentation page and {N} questions. Answer each question using only that page.
 
 Rules:
 - Use the Read tool exactly on this one file: {PAGE}. Read it in full (use offset/limit if it is long). Do not open, search or run anything else, and do not use what you may know about this project from elsewhere.
@@ -7,5 +7,5 @@ Rules:
 Questions:
 {QUESTIONS}
 
-Reply with only a JSON array of ten objects, no other text:
+Reply with only a JSON array of {N} objects, no other text:
 [{"q": 1, "answer": "...", "quote": "..."}, ...]

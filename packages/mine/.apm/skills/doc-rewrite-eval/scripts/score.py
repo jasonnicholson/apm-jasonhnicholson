@@ -1,14 +1,15 @@
 """Unblind a grader's reply and sum the grades per set and per page.
 
-Usage: uv run --no-project python -I score.py GRADES.json KEY.json
+Usage: uv run --no-project python -I score.py GRADES.json KEY.json --questions N
 
 GRADES.json is the grader's reply: {"A": [{"q": 1, "grade": "right"}, ...], ...}.
-Any "totals" field in it is ignored; the sums are computed here.
+Any "totals" field in it is ignored; the sums are computed here. A set without exactly one
+grade for each of the questions 1 to N stops the script, so no sum hides a missing grade.
 KEY.json maps labels to sets named <page>-r<N>, as blind.py writes it.
 """
 
+import argparse
 import json
-import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -16,8 +17,25 @@ POINTS = {"right": 1.0, "partial": 0.5, "wrong": 0.0}
 
 
 def main() -> None:
-    grades = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-    key = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
+    ap = argparse.ArgumentParser()
+    ap.add_argument("grades", type=Path)
+    ap.add_argument("key", type=Path)
+    ap.add_argument("--questions", required=True, type=int)
+    args = ap.parse_args()
+    grades = json.loads(args.grades.read_text(encoding="utf-8"))
+    key = json.loads(args.key.read_text(encoding="utf-8"))
+
+    wanted = list(range(1, args.questions + 1))
+    problems = []
+    for label in key:
+        found = sorted(r["q"] for r in grades.get(label, []))
+        if found != wanted:
+            problems.append(f"set {label}: grades for questions {found}, not {wanted}")
+        for r in grades.get(label, []):
+            if r["grade"] not in POINTS:
+                problems.append(f"set {label}, question {r['q']}: grade {r['grade']!r}")
+    if problems:
+        raise SystemExit("\n".join(problems))
 
     by_page: dict[str, dict[str, list[float]]] = defaultdict(dict)
     for label, set_name in key.items():

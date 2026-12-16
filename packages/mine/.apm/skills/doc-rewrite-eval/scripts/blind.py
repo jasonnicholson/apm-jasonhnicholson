@@ -1,7 +1,7 @@
 """Shuffle answer sets under letter labels for a blind grader.
 
 Usage: uv run --no-project python -I blind.py --answers DIR --sets old-r1,new-r1,... \
-           --seed N --out DIR --key FILE
+           --seed TEXT --out DIR --key FILE
 
 Reads DIR/<set>.json for each set, keeps only q and answer (no quotes, which
 would reveal the page), and writes OUT/grader-input.json. The label-to-set key
@@ -19,12 +19,14 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--answers", required=True, type=Path)
     ap.add_argument("--sets", required=True)
-    ap.add_argument("--seed", required=True, type=int)
+    ap.add_argument("--seed", required=True)
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--key", required=True, type=Path)
     args = ap.parse_args()
 
     sets = args.sets.split(",")
+    if len(sets) > len(string.ascii_uppercase):
+        raise SystemExit(f"{len(sets)} sets; there are labels for 26")
     random.Random(args.seed).shuffle(sets)
     key = dict(zip(string.ascii_uppercase, sets))
 

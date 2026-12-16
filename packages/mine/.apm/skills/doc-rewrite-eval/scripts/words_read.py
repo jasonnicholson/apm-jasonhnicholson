@@ -1,7 +1,9 @@
 """Words read to reach each quoted answer: words from the top of the page to the quote's end.
 
 Usage: uv run --no-project python -I words_read.py PAGE ANSWERS.json
-A quote not found (after normalising spaces, quotes and markdown marks) counts as the whole page.
+Spaces, quotes and markdown marks are normalised first. The status of each answer is "found",
+"not_on_page" (the reader gave no quote) or "quote_not_found" (the quote is not in the page);
+the last two count as the whole page.
 """
 
 import json
@@ -20,7 +22,7 @@ def main() -> None:
     page = Path(sys.argv[1]).read_text(encoding="utf-8")
     answers = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
     flat = norm(page)
-    total = len(page.split())
+    total = len(flat.split())
     out = []
     for item in answers:
         quote = norm(item.get("quote", ""))
@@ -34,10 +36,10 @@ def main() -> None:
                     quote = " ".join(words[:n])
                     break
         if pos < 0:
-            read, found = total, False
+            read, status = total, "quote_not_found" if quote else "not_on_page"
         else:
-            read, found = len(flat[: pos + len(quote)].split()), True
-        out.append({"q": item["q"], "words_read": read, "found": found})
+            read, status = len(flat[: pos + len(quote)].split()), "found"
+        out.append({"q": item["q"], "words_read": read, "status": status})
     print(json.dumps({"total_words": total, "per_question": out}))
 
 
