@@ -1,0 +1,23 @@
+name: jason
+version: 1.0.0
+description: User-scope AI agent setup (Claude Code + Copilot CLI)
+# MATLAB/Simulink skills and the `matlab` MCP server are NOT managed here:
+# the MathWorks agentic-toolkit-installer owns them (see bootstrap.sh).
+# Version-named `matlab-r20xxx` MCP servers, commands and app shortcuts come from
+# matlab-setup.sh, which finds installed releases on each machine.
+targets:
+  - claude
+  - copilot
+dependencies:
+  apm:
+    # Personal skills/instructions/agents/prompts/hooks. Must be a ~/ path:
+    # relative paths are rejected at user scope, and files in ~/.apm/.apm/
+    # are not deployed at user scope.
+    - ~/.apm/packages/mine
+    - mattpocock/skills#d1478fcb140db0b93c0c8df17bcfd311844749d0 # v1.3.2, native Claude plugin
+    - amgadelgamal/claude-council#819c1d07aace94b4bd0c43ccc316e864ec62962a
+    - vercel-labs/skills/skills/find-skills#71e158fd4abf3aa2f1c9d51d06e83d74a1cfa862 # v1.10.1
+    - cursor/plugins/harness/pstack/claude-code/skills/unslop#b7b93c36be9bcc36a74db438e0fd385d660bc559
+  mcp: []
+includes: auto
+scripts: {}
