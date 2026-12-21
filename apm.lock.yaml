@@ -41,7 +41,7 @@ dependencies:
     .agents/skills/doc-rewrite-eval/scripts/blind.py: sha256:1b538604bef74f0ad5dab2786ac02a61e8f1cd7560c664762f965614ed31735d
     .agents/skills/doc-rewrite-eval/scripts/score.py: sha256:a6caaa893f3b11a184e28fca0f7b81b7d317d62179e3b5e73197b4926f43a08a
     .agents/skills/doc-rewrite-eval/scripts/words_read.py: sha256:769f348a874ab5013c10384e20b7eda3e2951d4a434248f819039205e4ecce06
-    .claude/rules/global.md: sha256:2c3c95a82a23615c0170ae04d18b0c3625ab127d31f5963cc6d5a4a6ea1e8952
+    .claude/rules/global.md: sha256:6f8bc3b9f81eac7ba712a8dad63bdf85cf3867faa90a37e2d69f2e833a4e3808
     .claude/skills/doc-rewrite-eval/SKILL.md: sha256:fa4626a49d4b2d9f64cf172e6be6ae31ca9daeab3febeb342755d825bead5f6c
     .claude/skills/doc-rewrite-eval/prompts/audit.md: sha256:29f2a52d35557c2dc9a1e31bbc4e9804b0d3f725fb2d671755fe13de62975729
     .claude/skills/doc-rewrite-eval/prompts/grader.md: sha256:91b76852e11ac777eaacfe14a0d105f4d85530ff7cd9a16ede575170a2e6e888
@@ -51,10 +51,10 @@ dependencies:
     .claude/skills/doc-rewrite-eval/scripts/blind.py: sha256:1b538604bef74f0ad5dab2786ac02a61e8f1cd7560c664762f965614ed31735d
     .claude/skills/doc-rewrite-eval/scripts/score.py: sha256:a6caaa893f3b11a184e28fca0f7b81b7d317d62179e3b5e73197b4926f43a08a
     .claude/skills/doc-rewrite-eval/scripts/words_read.py: sha256:769f348a874ab5013c10384e20b7eda3e2951d4a434248f819039205e4ecce06
-    .copilot/instructions/global.instructions.md: sha256:c35d9bb0cfc9f8b3353ae92cb1be6db6383295a172cad8a50254c68cd5795184
+    .copilot/instructions/global.instructions.md: sha256:398835f83bde8615f10609db0256c84e855a743cac78772bfd779183c10f3d48
   source: local
   local_path: ~/.apm/packages/mine
-  content_hash: sha256:e822cc7bcf8eeb1947a61b659a09b2b37aeb77936efd65ec4b1cd24821e477fe
+  content_hash: sha256:82847dad199048a36a803c21e4ec5336f5f26017ce71e0d242fe079b52e8a123
 - repo_url: amgadelgamal/claude-council
   name: claude-council
   host: github.com
@@ -605,7 +605,7 @@ deployments:
   owners:
   - ~/.apm/packages/mine
   active_owner: ~/.apm/packages/mine
-  content_hash: sha256:2c3c95a82a23615c0170ae04d18b0c3625ab127d31f5963cc6d5a4a6ea1e8952
+  content_hash: sha256:6f8bc3b9f81eac7ba712a8dad63bdf85cf3867faa90a37e2d69f2e833a4e3808
 - kind: project-relative
   target: claude
   value: .claude/skills/claude-council
@@ -2207,4 +2207,4 @@ deployments:
   owners:
   - ~/.apm/packages/mine
   active_owner: ~/.apm/packages/mine
-  content_hash: sha256:c35d9bb0cfc9f8b3353ae92cb1be6db6383295a172cad8a50254c68cd5795184
+  content_hash: sha256:398835f83bde8615f10609db0256c84e855a743cac78772bfd779183c10f3d48

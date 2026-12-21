@@ -9,7 +9,7 @@
 # then run:  ~/.apm/bootstrap.sh
 #
 # Env:
-#   SKIP_MATLAB=1   skip the MathWorks agentic toolkit step
+#   SKIP_MATLAB=1   skip the MathWorks agentic toolkit and matlab-setup.sh steps
 set -euo pipefail
 
 # Pins for the MathWorks agentic toolkit (see `agentic-toolkit-installer status`).
@@ -62,6 +62,11 @@ if [[ "${SKIP_MATLAB:-0}" != "1" ]]; then
   for p in "${MW_TOOLKIT_PINS[@]}"; do pin_args+=(--version "$p"); done
   "$installer" install --non-interactive --disable-telemetry "${pin_args[@]}"
   "$installer" status
+
+  # 4. Per-release MATLAB commands, app shortcuts and version-named MCP servers.
+  #    Finds installed releases on this machine; see matlab-setup.sh and local.env.example.
+  step "MATLAB releases (matlab-setup.sh)"
+  "$HOME/.apm/matlab-setup.sh"
 fi
 
 step "Done. Check with: apm list -g"

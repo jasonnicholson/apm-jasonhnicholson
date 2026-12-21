@@ -11,6 +11,7 @@ APM user home. One command rebuilds the setup on any machine.
 | This repo (`apm.yml`) | Third-party skills, pinned by commit | `~/.claude/skills/`, `~/.agents/skills/` |
 | This repo (`packages/mine/`) | My own skills, instructions, agents, prompts, hooks | see table below |
 | MathWorks installer | MATLAB/Simulink skills, `matlab` MCP server | `~/.claude/skills/`, `~/.copilot/skills/`, `~/.claude.json`, `~/.copilot/mcp-config.json` |
+| `matlab-setup.sh` | Per-release `matlab-r20xxx` commands, app shortcuts and Claude Code MCP servers; points `matlab`, `mex` and the `matlab` MCP server at the default release; `matlab-local.md` describing them | `~/.local/bin/`, `~/.local/share/applications/`, `~/.claude.json`, `~/.claude/rules/matlab-local.md` |
 | Not managed | Runtime state (history, sessions, caches), credentials, `~/.claude/settings.json` preferences, `~/.claude/skills/synced/` (the Claude app's own) | |
 
 Don't hand-edit anything that apm or the MathWorks installer deploys. Change the
@@ -18,7 +19,10 @@ source and reinstall.
 
 ## New machine
 
-1. Install MATLAB first if you want the MATLAB toolkit.
+1. Install MATLAB first if you want the MATLAB toolkit. If your releases aren't
+   in `/usr/local/MATLAB`, `/opt/MATLAB` or `~/MATLAB`, copy
+   `local.env.example` to `~/.apm/local.env` (git-ignored) and set
+   `MATLAB_INSTALL_DIRS` there.
 2. Get this repo into `~/.apm`. If apm is already installed, `~/.apm` already
    exists, so a plain `git clone` fails. Use:
    ```bash
@@ -33,7 +37,8 @@ source and reinstall.
    `bootstrap.sh` installs apm if it's missing and runs `apm install -g --frozen`
    (deploys exactly what `apm.lock.yaml` pins). It then downloads the pinned
    MathWorks `agentic-toolkit-installer` release and runs it with no prompts.
-   Set `SKIP_MATLAB=1` to skip the MathWorks step.
+   Last, `matlab-setup.sh` sets up every MATLAB release it finds.
+   Set `SKIP_MATLAB=1` to skip both MATLAB steps.
 
 ## Everyday tasks
 
@@ -55,6 +60,7 @@ the native plugin. `apm-guard.sh` makes apm refuse instead. Source it from
 | Pin a dependency to a specific commit | Change its `#<commit>` in `apm.yml`, then `apm install -g` |
 | Add a skill from GitHub | Add `owner/repo/path/to/skill#<commit>` under `dependencies.apm` |
 | Update MathWorks toolkits | Bump `MW_INSTALLER_VERSION` / `MW_TOOLKIT_PINS` in `bootstrap.sh`, rerun it |
+| Installed or removed a MATLAB release, or changed the default | `~/.apm/matlab-setup.sh` (default release: `MATLAB_DEFAULT_RELEASE` in `local.env`) |
 
 Commit `apm.yml` and `apm.lock.yaml` together.
 
@@ -106,5 +112,14 @@ Global instructions (the old `~/.claude/CLAUDE.md`) are in
   "does not match its locked fingerprint", restore the `apm.lock.yaml` from when
   the plugin was last installed (`git checkout <commit> -- apm.lock.yaml`), then
   run `apm install -g` again.
-- **Don't add the MATLAB MCP server here.** The MathWorks installer writes it,
-  and two owners would fight over it.
+- **Don't add MATLAB MCP servers to `apm.yml`.** The MathWorks installer writes
+  `matlab`, and apm refuses to take over an entry it didn't create. Version-named
+  servers would also put install paths and release names in this public repo.
+  `matlab-setup.sh` adds them instead, finding releases on each machine.
+- **Version-named MCP servers start off.** Claude Code only records on/off per
+  project (`disabledMcpServers` in `~/.claude.json`). `matlab-setup.sh` turns a
+  server off in every existing project when it first adds it; in folders opened
+  later it starts on until you turn it off with `/mcp`.
+- **Rerun `matlab-setup.sh` after the MathWorks installer.** The installer rewrites
+  the `matlab` server without `--matlab-root`, so it falls back to the first
+  `matlab` on PATH.

@@ -7,3 +7,5 @@ deployment-receipts/
 marketplaces.lock
 # machine-specific PATH snippet written by apm's install.sh
 shell/
+# machine-specific settings (see local.env.example)
+local.env

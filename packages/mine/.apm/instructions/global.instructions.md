@@ -17,3 +17,11 @@ applyTo: "**"
 ## Git commits
 - Use Conventional Commits for commit messages: `type(scope): summary`
   (e.g. `feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`).
+
+## MATLAB MCP servers
+- `matlab` is the default MATLAB MCP server. Use it unless told otherwise.
+- Version-named servers (`matlab-r20xxa`/`matlab-r20xxb`) each run one specific
+  installed release. They're Claude Code only and off by default; the user turns
+  them on with /mcp.
+- `~/.claude/rules/matlab-local.md`, generated on each machine, lists the
+  installed releases and what each server is for.
