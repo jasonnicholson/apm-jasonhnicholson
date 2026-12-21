@@ -60,7 +60,7 @@ the native plugin. `apm-guard.sh` makes apm refuse instead. Source it from
 | Pin a dependency to a specific commit | Change its `#<commit>` in `apm.yml`, then `apm install -g` |
 | Add a skill from GitHub | Add `owner/repo/path/to/skill#<commit>` under `dependencies.apm` |
 | Update MathWorks toolkits | Bump `MW_INSTALLER_VERSION` / `MW_TOOLKIT_PINS` in `bootstrap.sh`, rerun it |
-| Installed or removed a MATLAB release, or changed the default | `~/.apm/matlab-setup.sh` (default release: `MATLAB_DEFAULT_RELEASE` in `local.env`) |
+| Installed or removed a MATLAB release or update, or changed the default | `~/.apm/matlab-setup.sh` (default release: `MATLAB_DEFAULT_RELEASE` in `local.env`) |
 
 Commit `apm.yml` and `apm.lock.yaml` together.
 

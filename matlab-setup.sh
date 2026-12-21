@@ -35,7 +35,7 @@ RULES_FILE="$HOME/.claude/rules/matlab-local.md"
 say() { printf '  %s\n' "$*"; }
 
 # --- Find releases ------------------------------------------------------------
-declare -A root_of=() prerelease=()
+declare -A root_of=() prerelease=() desc_of=()
 IFS=: read -r -a dirs <<<"$MATLAB_INSTALL_DIRS"
 for d in "${dirs[@]}"; do
   for r in "$d"/R20[0-9][0-9][ab]; do
@@ -43,7 +43,9 @@ for d in "${dirs[@]}"; do
     rel="$(basename "$r")"
     [[ -n "${root_of[$rel]:-}" ]] && continue   # first folder listed wins
     root_of[$rel]="$r"
-    grep -qi '<description>[^<]*prerelease' "$r/VersionInfo.xml" 2>/dev/null && prerelease[$rel]=1
+    # <description> is "Update N", "Prerelease" or empty
+    desc_of[$rel]="$(sed -n 's:.*<description>\(.*\)</description>.*:\1:p' "$r/VersionInfo.xml" 2>/dev/null | head -n1)"
+    [[ "${desc_of[$rel],,}" == *prerelease* ]] && prerelease[$rel]=1
   done
 done
 if ((${#root_of[@]} == 0)); then
@@ -76,6 +78,10 @@ for l in "$BIN_DIR"/matlab-r20[0-9][0-9][ab]; do   # releases since removed
 done
 
 # --- App menu shortcuts ----------------------------------------------------------
+# StartupWMClass must equal the class of MATLAB's desktop window, which MATLAB sets
+# to "MATLAB <release> <description>", e.g. "MATLAB R2026b Update 3". Without it,
+# GNOME can't tie the window to the shortcut and shows a generic icon. The class
+# changes with each update, so rerun this script after installing one.
 mkdir -p "$APP_DIR"
 for rel in "${releases[@]}"; do
   name="MATLAB $rel"
@@ -91,6 +97,7 @@ Icon=${root_of[$rel]}/bin/glnxa64/cef_resources/matlab_icon.png
 Comment=Technical Computing Software
 Categories=Development;Math;Science
 StartupNotify=true
+StartupWMClass=MATLAB $rel${desc_of[$rel]:+ ${desc_of[$rel]}}
 EOF
 done
 for f in "$APP_DIR"/matlab20[0-9][0-9][ab].desktop; do   # releases since removed
