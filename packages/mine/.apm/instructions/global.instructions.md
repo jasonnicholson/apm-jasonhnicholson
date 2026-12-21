@@ -4,6 +4,14 @@ applyTo: "**"
 ---
 # Global instructions
 
+## General instructions
+
+Start every reply by referring to me, Scoob.
+
+```text
+Scoob, ...
+```
+
 ## Python
 - Use `uv` for Python work: `uv run` to run scripts and tools, `uv add`/`uv remove`
   for dependencies, `uv venv` for environments, `uvx` for one-off tools.
