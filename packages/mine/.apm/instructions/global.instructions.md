@@ -12,6 +12,13 @@ Start every reply by referring to me, Scoob.
 Scoob, ...
 ```
 
+## Glossary
+- When a project has a glossary (`GLOSSARY.md`, or one its instructions name),
+  hold me to its words. When I use a word it lists under _Avoid_, use a defined
+  term with another meaning, or use a loose word for a defined term, say so
+  right away, name the glossary term, and use that term from then on. When no
+  term fits what I mean, propose one.
+
 ## Python
 - Use `uv` for Python work: `uv run` to run scripts and tools, `uv add`/`uv remove`
   for dependencies, `uv venv` for environments, `uvx` for one-off tools.
