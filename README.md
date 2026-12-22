@@ -120,6 +120,12 @@ Global instructions (the old `~/.claude/CLAUDE.md`) are in
   project (`disabledMcpServers` in `~/.claude.json`). `matlab-setup.sh` turns a
   server off in every existing project when it first adds it; in folders opened
   later it starts on until you turn it off with `/mcp`.
+- **MATLAB app icons need the window's exact class.** GNOME shows the MATLAB
+  icon only when a shortcut's `StartupWMClass` equals the window's class.
+  `matlab-setup.sh` writes `MATLAB R2026b Update 4` style classes from
+  `VersionInfo.xml`. They change with each update, so rerun it after updating.
+  R2024b and earlier use `MATLAB R2024b - home use` style classes; set
+  `MATLAB_LICENSE_LABEL` in `local.env` to match your window title.
 - **Rerun `matlab-setup.sh` after the MathWorks installer.** The installer rewrites
   the `matlab` server without `--matlab-root`, so it falls back to the first
   `matlab` on PATH.

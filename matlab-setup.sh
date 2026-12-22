@@ -16,6 +16,8 @@
 #   MATLAB_INSTALL_DIRS     colon-separated folders holding R20xxx installs
 #   MATLAB_DEFAULT_RELEASE  release for `matlab`, `mex` and the `matlab` MCP server
 #                           (default: newest release that isn't a prerelease)
+#   MATLAB_LICENSE_LABEL    license type that R2024b and earlier put in their window
+#                           title, e.g. "home use"; needed for their app icons
 #
 # The `matlab` MCP server itself is written by the MathWorks installer; run this
 # after it. The version-named servers copy its command and arguments, adding only
@@ -78,10 +80,21 @@ for l in "$BIN_DIR"/matlab-r20[0-9][0-9][ab]; do   # releases since removed
 done
 
 # --- App menu shortcuts ----------------------------------------------------------
-# StartupWMClass must equal the class of MATLAB's desktop window, which MATLAB sets
-# to "MATLAB <release> <description>", e.g. "MATLAB R2026b Update 3". Without it,
-# GNOME can't tie the window to the shortcut and shows a generic icon. The class
-# changes with each update, so rerun this script after installing one.
+# StartupWMClass must equal the class of MATLAB's main window, or GNOME can't tie
+# the window to the shortcut and shows a generic icon. MATLAB sets it to:
+#   R2025a and later: "MATLAB <release> <description>", the <description> from
+#     VersionInfo.xml, e.g. "MATLAB R2026b Update 4". It changes with each update,
+#     so rerun this script after installing one.
+#   R2024b and earlier (Java desktop): "MATLAB <release> - <license label>", e.g.
+#     "MATLAB R2024b - home use". Set MATLAB_LICENSE_LABEL in local.env.
+wm_class() {
+  local rel="$1"
+  if [[ "$rel" < "R2025a" ]]; then
+    printf 'MATLAB %s%s' "$rel" "${MATLAB_LICENSE_LABEL:+ - $MATLAB_LICENSE_LABEL}"
+  else
+    printf 'MATLAB %s%s' "$rel" "${desc_of[$rel]:+ ${desc_of[$rel]}}"
+  fi
+}
 mkdir -p "$APP_DIR"
 for rel in "${releases[@]}"; do
   name="MATLAB $rel"
@@ -97,7 +110,7 @@ Icon=${root_of[$rel]}/bin/glnxa64/cef_resources/matlab_icon.png
 Comment=Technical Computing Software
 Categories=Development;Math;Science
 StartupNotify=true
-StartupWMClass=MATLAB $rel${desc_of[$rel]:+ ${desc_of[$rel]}}
+StartupWMClass=$(wm_class "$rel")
 EOF
 done
 for f in "$APP_DIR"/matlab20[0-9][0-9][ab].desktop; do   # releases since removed
