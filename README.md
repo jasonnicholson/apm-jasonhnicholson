@@ -116,7 +116,9 @@ Global instructions (the old `~/.claude/CLAUDE.md`) are in
   `matlab`, and apm refuses to take over an entry it didn't create. Version-named
   servers would also put install paths and release names in this public repo.
   `matlab-setup.sh` adds them instead, finding releases on each machine.
-- **Version-named MCP servers start off.** Claude Code only records on/off per
+- **Version-named MCP servers are opt-in.** List releases in
+  `MATLAB_MCP_RELEASES` in `local.env`; the rest get only a command and a
+  shortcut. Claude Code only records on/off per
   project (`disabledMcpServers` in `~/.claude.json`). `matlab-setup.sh` turns a
   server off in every existing project when it first adds it; in folders opened
   later it starts on until you turn it off with `/mcp`.

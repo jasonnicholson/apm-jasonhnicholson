@@ -5,8 +5,9 @@
 # For each release found (a folder named R20xxa/b with bin/matlab), it makes:
 #   - ~/.local/bin/matlab-r20xxa       command
 #   - ~/.local/share/applications/matlab20xxa.desktop   app menu shortcut
-#   - matlab-r20xxa                    Claude Code MCP server (user scope), turned off
-#                                      in every existing project when first added
+#   - matlab-r20xxa                    Claude Code MCP server (user scope), only for
+#                                      releases in MATLAB_MCP_RELEASES; turned off in
+#                                      every existing project when first added
 # and it points `matlab`, `mex` and the `matlab` MCP server at the default release.
 # It finally writes ~/.claude/rules/matlab-local.md, which tells Claude what each
 # server is for.
@@ -16,6 +17,8 @@
 #   MATLAB_INSTALL_DIRS     colon-separated folders holding R20xxx installs
 #   MATLAB_DEFAULT_RELEASE  release for `matlab`, `mex` and the `matlab` MCP server
 #                           (default: newest release that isn't a prerelease)
+#   MATLAB_MCP_RELEASES     space-separated releases that get their own MCP server
+#                           (default: none, only the `matlab` server)
 #   MATLAB_LICENSE_LABEL    license type that R2024b and earlier put in their window
 #                           title, e.g. "home use"; needed for their app icons
 #
@@ -65,6 +68,9 @@ if [[ -z "$default" ]]; then
 fi
 [[ -n "${root_of[$default]:-}" ]] || { echo "matlab-setup: default release $default is not installed" >&2; exit 1; }
 say "Releases: ${releases[*]} (default $default)"
+
+# Does this release get its own MCP server? The default never does: `matlab` covers it.
+has_mcp() { [[ "$1" != "$default" && " ${MATLAB_MCP_RELEASES:-} " == *" $1 "* ]]; }
 
 lower() { tr '[:upper:]' '[:lower:]' <<<"$1"; }
 
@@ -121,7 +127,7 @@ done
 command -v update-desktop-database >/dev/null && update-desktop-database "$APP_DIR" 2>/dev/null || true
 
 # --- Claude Code MCP servers -------------------------------------------------------
-# One server per release except the default, which the `matlab` server covers.
+# Opt-in per release, to keep Claude's tool list short.
 mcp_done=0
 if ! command -v jq >/dev/null; then
   say "Skipped MCP servers: jq is not installed"
@@ -129,7 +135,7 @@ elif [[ ! -f "$CLAUDE_JSON" ]] || ! jq -e '.mcpServers.matlab.command' "$CLAUDE_
   say "Skipped MCP servers: no \`matlab\` server in $CLAUDE_JSON (run the MathWorks installer first)"
 else
   want="$(for rel in "${releases[@]}"; do
-            [[ "$rel" == "$default" ]] && continue
+            has_mcp "$rel" || continue
             jq -n --arg n "matlab-$(lower "$rel")" --arg r "${root_of[$rel]}" '{name:$n, root:$r}'
           done | jq -s .)"
   tmp="$(mktemp "$CLAUDE_JSON.XXXXXX")"
@@ -138,8 +144,12 @@ else
     (.mcpServers.matlab) as $base
     | (.mcpServers | keys) as $had
     | ($want | map(.name)) as $names
-    # drop version servers for releases no longer installed (or now the default)
-    | .mcpServers |= with_entries(select((.key | test("^matlab-r20[0-9]{2}[ab]$") | not) or (.key as $k | $names | index($k))))
+    | ($had | map(select(test("^matlab-r20[0-9]{2}[ab]$"))) - $names) as $gone
+    # drop version servers no longer wanted, and their entries in the off lists
+    | .mcpServers |= with_entries(select(.key as $k | $gone | index($k) | not))
+    | if ($gone | length) > 0 and has("projects") then
+        .projects |= map_values(if .disabledMcpServers then .disabledMcpServers -= $gone else . end)
+      else . end
     | reduce $want[] as $w (.; .mcpServers[$w.name] = {type: "stdio", command: $base.command, args: ($base | pinned($w.root))})
     | .mcpServers.matlab.args = ($base | pinned($droot))
     # newly added servers start off in every existing project
@@ -172,6 +182,7 @@ mkdir -p "$(dirname "$RULES_FILE")"
       what="older release, for checking backward compatibility"
     fi
     [[ "$rel" < "R2025a" ]] && what="$what. Some MathWorks agentic toolkit tools (Simulink in particular) need R2025a or later"
+    has_mcp "$rel" || what="$what. Shell command only, no MCP server"
     echo "- \`matlab-$(lower "$rel")\`: $rel, $what."
   done
   if ((mcp_done)); then
